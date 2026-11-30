@@ -1,1 +1,214 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conta Clara Social - Gestão financeira e transparência para organizações sociais.">
+  <title>Conta Clara Social | Gestão e Transparência</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <a href="#" class="logo">
+      <span class="logo-icon">✳</span>
+      <span>Conta Clara<small>GESTÃO SOCIAL</small></span>
+    </a>
+
+    <p class="menu-label">MENU PRINCIPAL</p>
+
+    <nav class="menu">
+      <button class="nav-link active" data-page="inicio">▦ <span>Visão geral</span></button>
+      <button class="nav-link" data-page="movimentacoes">↕ <span>Movimentações</span></button>
+      <button class="nav-link" data-page="campanhas">♡ <span>Campanhas</span></button>
+      <button class="nav-link" data-page="relatorios">▤ <span>Relatórios</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="organization">
+        <div class="org-avatar">OS</div>
+        <div>
+          <strong>Minha Organização</strong>
+          <small>Plano demonstração</small>
+        </div>
+      </div>
+      <small class="version">Conta Clara Social · 1.0</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button id="menu-toggle" class="mobile-menu" aria-label="Abrir menu">☰</button>
+      <div>
+        <span class="eyebrow">GESTÃO FINANCEIRA</span>
+        <h1 id="page-title">Visão geral</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="demo-tag">● DEMONSTRAÇÃO</span>
+        <div class="user-avatar">CC</div>
+      </div>
+    </header>
+
+    <section class="page active" id="page-inicio">
+      <div class="welcome">
+        <div>
+          <h2>Olá! Vamos cuidar das contas?</h2>
+          <p>Acompanhe os recursos da sua organização.</p>
+        </div>
+        <button class="primary-btn" id="new-movement">＋ Nova movimentação</button>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card">
+          <div class="card-top"><span>Total recebido</span><span class="card-icon green">↙</span></div>
+          <strong id="total-income">R$ 0,00</strong>
+          <small>Doações e outras entradas</small>
+        </article>
+
+        <article class="summary-card">
+          <div class="card-top"><span>Total utilizado</span><span class="card-icon coral">↗</span></div>
+          <strong id="total-expense">R$ 0,00</strong>
+          <small>Despesas registradas</small>
+        </article>
+
+        <article class="summary-card balance-card">
+          <div class="card-top"><span>Saldo disponível</span><span class="card-icon blue">◈</span></div>
+          <strong id="balance">R$ 0,00</strong>
+          <small>Receitas menos despesas</small>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Últimas movimentações</h3><p>Entradas e saídas recentes</p></div>
+            <button class="text-btn" data-go="movimentacoes">Ver todas →</button>
+          </div>
+          <div id="recent-list" class="transaction-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Resumo financeiro</h3><p>Distribuição dos recursos</p></div>
+          </div>
+          <div class="chart-area">
+            <div class="donut" id="donut">
+              <div class="donut-center"><strong id="income-percent">0%</strong><small>utilizado</small></div>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i class="dot green-dot"></i> Recebido</span>
+            <strong id="legend-income">R$ 0,00</strong>
+            <span><i class="dot coral-dot"></i> Utilizado</span>
+            <strong id="legend-expense">R$ 0,00</strong>
+          </div>
+        </section>
+      </div>
+
+      <div class="notice">
+        <span>💡</span>
+        <div><strong>Transparência começa com organização.</strong><p>Registre cada entrada e saída para manter o histórico da sua organização atualizado.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-movimentacoes">
+      <div class="welcome">
+        <div><h2>Movimentações financeiras</h2><p>Consulte e organize entradas e despesas.</p></div>
+        <button class="primary-btn" id="new-movement-2">＋ Nova movimentação</button>
+      </div>
+      <div class="panel">
+        <div class="filters">
+          <input type="search" id="search" placeholder="Buscar descrição...">
+          <select id="filter-type">
+            <option value="todos">Todas</option>
+            <option value="entrada">Entradas</option>
+            <option value="saida">Despesas</option>
+          </select>
+          <button class="secondary-btn" id="export-csv">↓ Exportar CSV</button>
+        </div>
+        <div id="all-list" class="transaction-list"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-campanhas">
+      <div class="welcome">
+        <div><h2>Campanhas sociais</h2><p>Acompanhe os recursos destinados a cada iniciativa.</p></div>
+      </div>
+      <div class="panel empty-panel">
+        <span class="empty-icon">♡</span>
+        <h3>Campanhas em desenvolvimento</h3>
+        <p>Na próxima versão, você poderá cadastrar campanhas, definir metas e acompanhar a arrecadação de cada projeto.</p>
+        <span class="coming-soon">PRÓXIMA VERSÃO</span>
+      </div>
+    </section>
+
+    <section class="page" id="page-relatorios">
+      <div class="welcome">
+        <div><h2>Relatórios</h2><p>Consulte os indicadores financeiros da organização.</p></div>
+        <button class="secondary-btn" id="export-report">↓ Exportar CSV</button>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card"><span>Total de entradas</span><strong id="report-income">R$ 0,00</strong></article>
+        <article class="summary-card"><span>Total de despesas</span><strong id="report-expense">R$ 0,00</strong></article>
+        <article class="summary-card"><span>Saldo atual</span><strong id="report-balance">R$ 0,00</strong></article>
+      </div>
+      <div class="panel">
+        <h3>Sobre os dados</h3>
+        <p class="muted">Este relatório utiliza as movimentações registradas neste navegador. Os dados são demonstrativos e não substituem a contabilidade ou a prestação de contas legal da organização.</p>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Conta Clara Social</strong>
+      <p>Gestão simples. Transparência real.</p>
+      <small>Protótipo demonstrativo · Versão 1.0</small>
+    </footer>
+  </main>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div><span class="eyebrow">REGISTRO FINANCEIRO</span><h2>Nova movimentação</h2></div>
+        <button id="close-modal" class="close-btn" aria-label="Fechar">×</button>
+      </div>
+
+      <form id="movement-form">
+        <label for="type">Tipo de movimentação</label>
+        <select id="type" required>
+          <option value="entrada">Entrada / Doação</option>
+          <option value="saida">Despesa / Saída</option>
+        </select>
+
+        <label for="description">Descrição</label>
+        <input id="description" type="text" placeholder="Ex.: Doação para alimentação" required maxlength="100">
+
+        <label for="category">Categoria</label>
+        <select id="category" required>
+          <option value="Doação">Doação</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Educação">Educação</option>
+          <option value="Infraestrutura">Infraestrutura</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <label for="amount">Valor (R$)</label>
+        <input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+
+        <label for="date">Data</label>
+        <input id="date" type="date" required>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" id="cancel-modal">Cancelar</button>
+          <button type="submit" class="primary-btn">Salvar movimentação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
